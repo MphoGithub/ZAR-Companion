@@ -1,87 +1,92 @@
-#
-# 'make'        build executable file 'main'
-# 'make clean'  removes all build artifacts
-# 'make run'    build and run the program
-#
 
-# Define the C++ compiler to use
+# Compiler
 CXX = g++
 
-# Define compile-time flags (C++17, warnings, debug symbols)
-CXXFLAGS := -std=c++17 -Wall -Wextra -g
+# Compiler flags
+CXXFLAGS = -std=c++17 -Wall -Wextra -g
 
-# Define directories
-OUTPUT := output
-SRC    := src
-INCLUDE:= include
-LIB    := lib
+# Project directories
+OUTPUT = output
+SRC = src
+INCLUDE = include
 
-# OS Detection
+# Windows configuration
 ifeq ($(OS),Windows_NT)
-    MAIN     := main.exe
-    RM       := del /q /f
-    MD       := mkdir
-    # Windows doesn't need './' to execute, and path separators are backslashes
-    EXEC_CMD := $(OUTPUT)\$(MAIN)
-    FIXPATH  = $(subst /,\,$1)
+    MAIN = main.exe
+    RM = del /Q /F
+    MD = if not exist "$(OUTPUT)" mkdir "$(OUTPUT)"
+    EXEC_CMD = $(OUTPUT)\$(MAIN)
 else
-    MAIN     := main
-    RM       := rm -f
-    MD       := mkdir -p
-    EXEC_CMD := ./$(OUTPUT)/$(MAIN)
-    FIXPATH  = $1
+    MAIN = main
+    RM = rm -f
+    MD = mkdir -p $(OUTPUT)
+    EXEC_CMD = ./$(OUTPUT)/$(MAIN)
 endif
 
-# Include and Library paths
-INCLUDEDIRS := $(shell find $(INCLUDE) -type d 2>/dev/null || echo $(INCLUDE))
-INCLUDES    := $(patsubst %,-I%, $(INCLUDEDIRS))
+# Header include directory
+INCLUDES = -I$(INCLUDE)
 
-LIBDIRS     := $(shell find $(LIB) -type d 2>/dev/null || echo $(LIB))
-# Add -lcurl for network requests. If you use nlohmann/json, it's header-only (no lib needed).
-LIBS        := $(patsubst %,-L%, $(LIBDIRS)) -lcurl
+# Get libcurl compiler and linker flags
+CURL_CFLAGS = $(shell pkg-config --cflags libcurl)
+CURL_LIBS = $(shell pkg-config --libs libcurl)
 
-# Source and Object files
-# Simple wildcard is safer and keeps build logic predictable
-SOURCES     := $(wildcard $(SRC)/*.cpp)
-# Route object and dependency files to the output directory to keep src/ clean
-OBJECTS     := $(patsubst $(SRC)/%.cpp,$(OUTPUT)/%.o,$(SOURCES))
-DEPS        := $(OBJECTS:.o=.d)
+# Add libcurl compiler flags
+CXXFLAGS += $(CURL_CFLAGS)
 
-#
-# Build Rules
-#
+# Link libraries
+LIBS = $(CURL_LIBS)
 
-OUTPUTMAIN := $(OUTPUT)/$(MAIN)
+# Source files
+SOURCES = $(wildcard $(SRC)/*.cpp)
+
+# Object files
+OBJECTS = $(patsubst $(SRC)/%.cpp,$(OUTPUT)/%.o,$(SOURCES))
+
+# Dependency files
+DEPS = $(OBJECTS:.o=.d)
+
+# Final executable
+OUTPUTMAIN = $(OUTPUT)/$(MAIN)
+
+
+# =========================
+# Build rules
+# =========================
+
+.PHONY: all clean run
 
 all: $(OUTPUT) $(OUTPUTMAIN)
 	@echo Build complete!
 
+# Create output directory
 $(OUTPUT):
-	$(MD) $(OUTPUT)
+	$(MD)
 
-# Link the final executable
+# Link object files
 $(OUTPUTMAIN): $(OBJECTS)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -o $@ $^ $(LIBS)
 
-# Modern pattern rule: compile .cpp to .o and generate .d dependency files in the output dir
+# Compile source files
 $(OUTPUT)/%.o: $(SRC)/%.cpp | $(OUTPUT)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) -c -MMD $< -o $@
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
-# Include auto-generated dependency files (ignore if they don't exist yet)
+# Automatically include header dependencies
 -include $(DEPS)
 
-#
-# Utility Rules
-#
 
-.PHONY: clean
+# =========================
+# Utility rules
+# =========================
+
 clean:
-	$(RM) $(call FIXPATH,$(OUTPUTMAIN))
-	$(RM) $(call FIXPATH,$(OBJECTS))
-	$(RM) $(call FIXPATH,$(DEPS))
+ifeq ($(OS),Windows_NT)
+	-$(RM) $(OUTPUT)\*.o 2>NUL
+	-$(RM) $(OUTPUT)\*.d 2>NUL
+	-$(RM) $(OUTPUT)\$(MAIN) 2>NUL
+else
+	$(RM) $(OUTPUT)/*.o $(OUTPUT)/*.d $(OUTPUT)/$(MAIN)
+endif
 	@echo Cleanup complete!
 
-.PHONY: run
 run: all
 	$(EXEC_CMD)
-	@echo Execution finished!
