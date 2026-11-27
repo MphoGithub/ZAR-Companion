@@ -12,6 +12,8 @@ Date: 11/26/2026
 #include <string>
 #include <curl/curl.h>
 #include <nlohmann/json.hpp>
+
+using namespace std;
 class ApiClient {
 public:
     ApiClient();
@@ -19,6 +21,7 @@ public:
 
 private:
     double getLatestRates();
+    static size_t writeCallback(char* data, size_t elementSize, size_t elementCount,void *outputBuffer);
 
 };
 
