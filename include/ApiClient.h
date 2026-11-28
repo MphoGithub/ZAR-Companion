@@ -20,7 +20,7 @@ public:
     ~ApiClient();
 
 private:
-    double getLatestRates(const string &url);
+    string getLatestRates(const string &url);
     static size_t writeCallback(char* data, size_t elementSize, size_t elementCount,void *outputBuffer);
 
 };

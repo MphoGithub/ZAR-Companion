@@ -16,15 +16,25 @@ ApiClient::~ApiClient() {
     // Destructor
 }
 
-double ApiClient::getLatestRates(const string &url)
+string ApiClient::getLatestRates(const string &url)
 {
-    
-    CURL * curl = curl_easy_init();
+    //Initialize
+    CURL * curl = curl_easy_init(); //Easy handle
+
+    //Check if initialization was successful
     if(!curl)
     {
-        throw runtime_error("Failed to initalize libcurl");
+        throw runtime_error("Failed to initialize CURL");
     }
-    return 0.0;
+    // response
+    //set url
+    //tell CURL which callback function to use
+    //pass response to string
+    //execute request
+    //Check if request succeeded
+    //Cleanup
+    //return response
+   
 }
 
 size_t ApiClient::writeCallback(char *data, size_t elementSize, size_t elementCount, void *outputBuffer)
@@ -34,5 +44,5 @@ size_t ApiClient::writeCallback(char *data, size_t elementSize, size_t elementCo
     buffer->append(data, totalSize);
     return totalSize;
 
-    //To be completed
+   
 }
