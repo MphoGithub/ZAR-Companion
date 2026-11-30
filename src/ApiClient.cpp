@@ -7,8 +7,7 @@ date: 11/26/2026
 
 #include "ApiClient.h"
 
-
-string ApiClient::getLatestRates(const string &url)
+json ApiClient::getLatestRates(const string &url)
 {
     // Initialize
     CURL *curl = curl_easy_init(); // Easy handle
@@ -20,6 +19,7 @@ string ApiClient::getLatestRates(const string &url)
     }
     // response
     string response;
+    int statusCode = 0;
 
     // set url
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
@@ -32,6 +32,8 @@ string ApiClient::getLatestRates(const string &url)
 
     // execute request
     CURLcode res = curl_easy_perform(curl);
+    curl_easy_getinfo(curl,CURLINFO_RESPONSE_CODE,&statusCode);
+    curl_easy_cleanup(curl);
 
     // if request did not succeed
     if (res != CURLE_OK)
@@ -42,10 +44,22 @@ string ApiClient::getLatestRates(const string &url)
         curl_easy_cleanup(curl);
         throw runtime_error(errorMessage);
     }
+
+    if(statusCode < 200 || statusCode >= 300)
+    {
+        throw runtime_error("HTTP error: " + to_string(statusCode));
+    }
     // Cleanup
     curl_easy_cleanup(curl);
-    // return response
-    return response;
+   
+    try
+    {
+        return json::parse(response);
+    }
+    catch (const json::parse_error &e)
+    {
+        throw runtime_error(string("JSON parse error: ") + e.what());
+    }
 }
 
 size_t ApiClient::writeCallback(char *data, size_t elementSize, size_t elementCount, void *outputBuffer)

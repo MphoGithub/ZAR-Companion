@@ -13,9 +13,11 @@ Date: 11/26/2026
 #include <nlohmann/json.hpp>
 
 using namespace std;
+using json = nlohmann::json;
 class ApiClient {
 public:
-    string getLatestRates(const string &url);
+    json getLatestRates(const string &url);
+    // json getJSON(const string &url);
 
 private:
     static size_t writeCallback(char* data, size_t elementSize, size_t elementCount,void *outputBuffer);
