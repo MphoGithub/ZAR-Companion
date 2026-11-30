@@ -1,6 +1,14 @@
 #include <iostream>
-
-int main(int argc, char *argv[])
+#include <string>
+#include "../include/ApiClient.h"
+using namespace std;
+int main()
 {
-    std::cout << "Hello world!" << std::endl;
+    ApiClient test;
+    cout<<"Starting application..."<<endl;
+    cout<<"Sending API request..."<<endl;
+    string testString = test.getLatestRates("https://api.frankfurter.dev/v2/rate/eur/usd");
+
+    cout<<testString;
+    cout<<"API request completed."<<endl;
 }
