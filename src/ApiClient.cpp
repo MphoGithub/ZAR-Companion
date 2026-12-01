@@ -19,7 +19,7 @@ json ApiClient::getLatestRates(const string &url)
     }
     // response
     string response;
-    int statusCode = 0;
+    long statusCode = 0;
 
     // set url
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
@@ -33,7 +33,7 @@ json ApiClient::getLatestRates(const string &url)
     // execute request
     CURLcode res = curl_easy_perform(curl);
     curl_easy_getinfo(curl,CURLINFO_RESPONSE_CODE,&statusCode);
-    curl_easy_cleanup(curl);
+    
 
     // if request did not succeed
     if (res != CURLE_OK)
@@ -59,6 +59,7 @@ json ApiClient::getLatestRates(const string &url)
     catch (const json::parse_error &e)
     {
         throw runtime_error(string("JSON parse error: ") + e.what());
+        
     }
 }
 

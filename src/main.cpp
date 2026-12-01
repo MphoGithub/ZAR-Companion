@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include "../include/ApiClient.h"
+#include "Utils.h"
 using namespace std;
 using json = nlohmann::json;
 
@@ -11,25 +12,23 @@ int main()
     try
     {
         json data = test.getLatestRates("https://api.frankfurter.dev/v2/rate/zar/usd");
+        double rate = data["rate"]; 
 
-        if(!data.contains("rate"))
+        if(Utils::isRateValid(data))
         {
-            cout<<"Error: rate does not exist in object" <<endl;
-            return 0;
-        }
 
-        if(!data["rate"].is_number())
+            cout<<rate<<endl;
+        }
+        else
         {
-            cout<<"This data type can't be converted to double"<<endl;
-            return false;
+            cerr<<"Rate is invalid"<<endl;
         }
-        double rate = data["rate"];
+        
 
-        cout<<rate<<endl;
     }
     catch(const exception& e)
     {
-        cerr << "Error "<< e.what() <<endl;
+        cerr << e.what() <<endl;
     }
     curl_global_cleanup();
     
