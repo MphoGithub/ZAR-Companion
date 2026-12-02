@@ -9,7 +9,31 @@ date: 11/26/2026
 
 json ApiClient::getLatestRates(const string &url)
 {
-    // Initialize
+   return performRequest(url);
+}
+
+json ApiClient::getHistoricalRates(const string &url,const string &base,const string &quote,const string &date)
+{
+    {
+    if (!regex_match(date, regex(R"(\d{4}-\d{2}-\d{2})")))
+    {
+        throw invalid_argument("Date must be in YYYY-MM-DD format");
+    }
+    return performRequest(url + "?base=" + base + "&quotes=" + quote  + "&date=" + date);
+}
+}
+
+size_t ApiClient::writeCallback(char *data, size_t elementSize, size_t elementCount, void *outputBuffer)
+{
+    const size_t totalSize = elementSize * elementCount;
+    auto *buffer = static_cast<string *>(outputBuffer);
+    buffer->append(data, totalSize);
+    return totalSize;
+}
+
+json ApiClient::performRequest(const string &url)
+{
+     // Initialize
     CURL *curl = curl_easy_init(); // Easy handle
 
     // Check if initialization was successful
@@ -61,12 +85,5 @@ json ApiClient::getLatestRates(const string &url)
         throw runtime_error(string("JSON parse error: ") + e.what());
         
     }
-}
 
-size_t ApiClient::writeCallback(char *data, size_t elementSize, size_t elementCount, void *outputBuffer)
-{
-    const size_t totalSize = elementSize * elementCount;
-    auto *buffer = static_cast<string *>(outputBuffer);
-    buffer->append(data, totalSize);
-    return totalSize;
 }

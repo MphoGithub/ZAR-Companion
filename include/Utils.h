@@ -10,6 +10,7 @@ Date: 11/26/2026
 
 #include<iostream>
 #include <nlohmann/json.hpp>
+
 #include<cmath>
 using namespace std;
 
@@ -19,6 +20,7 @@ using json = nlohmann::json;
 class Utils {
 public:
    static bool isRateValid(const json &data); 
+   void validateCurl();
 
 private:
 
