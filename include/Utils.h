@@ -9,10 +9,11 @@ Date: 11/26/2026
 #define UTILS_H
 
 #include<iostream>
+#include<regex>
 #include <nlohmann/json.hpp>
 
 #include<cmath>
-using namespace std;
+
 
 using json = nlohmann::json;
 
@@ -20,7 +21,7 @@ using json = nlohmann::json;
 class Utils {
 public:
    static bool isRateValid(const json &data); 
-   void validateCurl();
+   static bool isDateFormatValid(const std:: string& date);
 
 private:
 

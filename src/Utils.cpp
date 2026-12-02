@@ -6,8 +6,7 @@ date: 11/26/2026
 ------------------------------------------ */
 
 #include "Utils.h"
-
-
+using namespace std;
 
 bool Utils::isRateValid(const json &data)
 {
@@ -17,4 +16,10 @@ bool Utils::isRateValid(const json &data)
     }
     return false;
    
+}
+
+bool Utils::isDateFormatValid(const string &date)
+{
+    static const regex datePattern(R"(\d{4}-\d{2}-\d{2})");
+    return regex_match(date, datePattern);
 }
