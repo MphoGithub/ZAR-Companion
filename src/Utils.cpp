@@ -6,6 +6,8 @@ date: 11/26/2026
 ------------------------------------------ */
 
 #include "Utils.h"
+#include <regex>
+#include <string>
 using namespace std;
 
 bool Utils::isRateValid(const json &data)
@@ -20,6 +22,29 @@ bool Utils::isRateValid(const json &data)
 
 bool Utils::isDateFormatValid(const string &date)
 {
-    static const regex datePattern(R"(\d{4}-\d{2}-\d{2})");
-    return regex_match(date, datePattern);
+    static const regex datePattern(R"(^([0-9]{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$)");
+    smatch match;
+    if(!regex_match(date, match, datePattern))
+    {
+        return false;
+    }
+
+    int year = stoi(match[1].str());
+    unsigned month = stoi(match[2].str()); //unsigned because a month can never be negative.
+    unsigned day = stoi(match[3].str()); //unsigned because a day cant be negative.
+
+    if(month < 1 || month > 12)
+    {
+        return false;
+    }
+
+    static const unsigned daysInMonth[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    unsigned days = daysInMonth[month - 1];
+    // Leap year rule: isLeapYear if:It is divisible by 400, or It's divisible by 4 and not divisible by 100.
+    if(month == 2 && ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)))
+    {
+        days = 29;
+    }
+
+    return day >= 1 && day <= days;
 }
