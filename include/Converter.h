@@ -19,6 +19,7 @@ using json = nlohmann::json;
 class Converter {
 public:
    static double convert(double amount, double exchangeRate);
+   double calculatePercentageChange(double oldRate, double newRate);
    static unordered_map<string, double> convertToMultiple(const vector<string> &selectedCurrencies, double amount, const json &data);
 private:
 

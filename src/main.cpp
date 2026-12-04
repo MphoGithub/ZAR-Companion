@@ -1,73 +1,110 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <iomanip>
+
 #include "../include/ApiClient.h"
 #include "Utils.h"
 #include "Converter.h"
-#include <iomanip>
+
 using namespace std;
 using json = nlohmann::json;
 
 int main()
 {
-    ApiClient test;
+    ApiClient api;
+    Converter converter;
+
     curl_global_init(CURL_GLOBAL_DEFAULT);
+
     try
     {
-        json latest = test.getLatestRates("https://api.frankfurter.dev/v2/rate/zar/usd");
-        double latestRate = latest["rate"];
+        cout << fixed << setprecision(2);
 
-        if (Utils::isRateValid(latest))
-        {
+        // TEST 1: Convert one amount using the latest USD rate
+        cout << "\n--- Single Conversion Test ---" << endl;
 
-            cout << latestRate << endl;
-        }
-        else
-        {
-            cerr << "Rate is invalid" << endl;
-        }
-        json historical = test.getHistoricalRates("https://api.frankfurter.dev/v2/rates", "ZAR", "USD", "1999-04-01");
-        double historicalRate = historical[0]["rate"];
+        json latestRates = api.getLatestRates(
+            "https://api.frankfurter.dev/v2/rates?base=ZAR&quotes=USD,EUR,GBP"
+        );
 
-        if (historical.is_array() && !historical.empty())
+        if (!latestRates.is_array() || latestRates.empty())
         {
-            cout << historicalRate << endl;
+            throw runtime_error("No latest exchange rates returned.");
         }
-        else
-        {
-            cerr << "Rate is invalid" << endl;
-        }
-        json between = test.getRatesBetweenDates("https://api.frankfurter.dev/v2/rates", "ZAR", "USD", "2026-06-03", "2026-07-04");
 
-        if (between.is_array() && !between.empty())
+        double usdRate = 0;
+
+        for (const auto& item : latestRates)
         {
-            for (const auto &rate : between)
+            if (item.at("quote") == "USD" && Utils::isRateValid(item))
             {
-                double rates = rate.at("rate").get<double>();
-                cout << rates << endl;
-            }
-        }
-        else
-        {
-            cerr << "Rate is invalid" << endl;
-        }
-        json currencies = test.getCurrencies("https://api.frankfurter.dev/v2/currencies");
-
-        if (currencies.is_array() && !currencies.empty())
-        {
-            for(const auto& currency: currencies)
-            {
-                string currencyCode = currency.at("iso_code").get<string>();
-                string currencyName = currency.at("name").get<string>();
-
-                cout<<currencyCode<<" - " <<currencyName <<endl;
-
+                usdRate = item.at("rate").get<double>();
+                break;
             }
         }
 
+        if (usdRate == 0)
+        {
+            throw runtime_error("USD rate not found.");
+        }
+
+        double converted = converter.convert(1000, usdRate);
+
+        cout << "R1000 = $" << converted << endl;
+
+
+        // TEST 2: Convert to multiple currencies
+        cout << "\n--- Multiple Currency Test ---" << endl;
+
+        vector<string> selectedCurrencies = {"USD", "EUR"};
+
+        auto results = converter.convertToMultiple(
+            selectedCurrencies,
+            1000,
+            latestRates
+        );
+
+        for (const auto& result : results)
+        {
+            cout << result.first << ": " << result.second << endl;
+        }
+
+
+        // TEST 3: Calculate percentage change using historical rates
+        cout << "\n--- Percentage Change Test ---" << endl;
+
+        json historicalRates = api.getRatesBetweenDates(
+            "https://api.frankfurter.dev/v2/rates",
+            "ZAR",
+            "USD",
+            "2026-11-01",
+            "2026-12-04"
+        );
+
+        if (!historicalRates.is_array() || historicalRates.size() < 2)
+        {
+            throw runtime_error("Not enough historical rates returned.");
+        }
+
+        double oldRate = historicalRates.front().at("rate").get<double>();
+        double newRate = historicalRates.back().at("rate").get<double>();
+
+        double percentage = converter.calculatePercentageChange(
+            oldRate,
+            newRate
+        );
+
+        cout << "Old rate: " << oldRate << endl;
+        cout << "New rate: " << newRate << endl;
+        cout << "Percentage change: " << percentage << "%" << endl;
     }
-    catch (const exception &e)
+    catch (const exception& e)
     {
-        cerr << e.what() << endl;
+        cerr << "Error: " << e.what() << endl;
     }
+
     curl_global_cleanup();
+
+    return 0;
 }

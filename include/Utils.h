@@ -23,6 +23,15 @@ class Utils {
 public:
    static bool isRateValid(const json &data); 
    static bool isDateFormatValid(const std:: string& date);
+   static bool isCurrencyCodeValid(const std::string &code);
+
+   static std::string trim(const std::string &text);
+   static std::string toUpper(std::string text);
+   static std::string jsonToText(const json &value);
+
+   static std::vector<std::string> parseCurrencyList(const std::string &line);
+
+
 
 private:
 
