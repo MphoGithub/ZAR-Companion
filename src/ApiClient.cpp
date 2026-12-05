@@ -8,6 +8,37 @@ date: 11/26/2026
 #include "ApiClient.h"
 using namespace std;
 
+const string BASE_URL = "https://api.frankfurter.dev/v2";
+// Turns {"USD", "EUR"} into "USD,EUR"
+string joinCodes(const vector<string> &codes)
+{
+    string joined;
+    for (size_t i = 0; i < codes.size(); ++i)
+    {
+        if (i > 0)
+        {
+            joined += ",";
+        }
+        joined += codes[i];
+    }
+    return joined;
+}
+void requireCode(const string &code)
+{
+    if (!Utils::isCurrencyCodeValid(code))
+    {
+        throw invalid_argument("Invalid currency code: " + code);
+    }
+}
+
+void requireDate(const string &date)
+{
+    if (!Utils::isDateFormatValid(date))
+    {
+        throw invalid_argument("Date must be in YYYY-MM-DD format.");
+    }
+}
+
 json ApiClient::getLatestRates(const string &url)
 {
     return performRequest(url);
@@ -16,23 +47,21 @@ json ApiClient::getLatestRates(const string &url)
 json ApiClient::getHistoricalRates(const string &url, const string &base, const string &quote, const string &date)
 {
 
-        if (!Utils::isDateFormatValid(date))
-        {
-            throw invalid_argument("Date must be in YYYY-MM-DD format");
-        }
-        return performRequest(url + "?base=" + base + "&quotes=" + quote + "&date=" + date);
-    
+    if (!Utils::isDateFormatValid(date))
+    {
+        throw invalid_argument("Date must be in YYYY-MM-DD format");
+    }
+    return performRequest(url + "?base=" + base + "&quotes=" + quote + "&date=" + date);
 }
 
 json ApiClient::getRatesBetweenDates(const string &url, const string &base, const string &quote, const string &fromDate, const string &toDate)
 {
-     
-        if (!Utils::isDateFormatValid(fromDate) || !Utils::isDateFormatValid(toDate))
-        {
-            throw invalid_argument("Date must be in YYYY-MM-DD format");
-        }
-        return performRequest(url + "?base=" + base + "&from=" + fromDate + "&quotes=" + quote + "&to=" + toDate);
-    
+
+    if (!Utils::isDateFormatValid(fromDate) || !Utils::isDateFormatValid(toDate))
+    {
+        throw invalid_argument("Date must be in YYYY-MM-DD format");
+    }
+    return performRequest(url + "?base=" + base + "&from=" + fromDate + "&quotes=" + quote + "&to=" + toDate);
 }
 
 json ApiClient::getCurrencies(const string &url)

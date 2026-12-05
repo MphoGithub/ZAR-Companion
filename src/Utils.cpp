@@ -84,3 +84,23 @@ std::string Utils::toUpper(std::string text)
               { return static_cast<char>(toupper(c)); });
     return text;
 }
+
+string Utils::getCurrencyCodeInput(const string& prompt)
+{
+    string input;
+
+    while (true)
+    {
+        cout << prompt;
+        getline(cin, input);
+
+        input = toUpper(trim(input));
+
+        if (isCurrencyCodeValid(input))
+        {
+            return input;
+        }
+
+        cout << "Invalid currency code. Please enter a valid currency code (e.g. USD, EUR, GBP)."<< endl;
+    }
+}

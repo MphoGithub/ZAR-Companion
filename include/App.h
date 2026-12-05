@@ -9,7 +9,11 @@ Date: 12/4/2026
 #define APP_H
 
 #include <iostream>
+#include <vector>
 #include <string>
+#include <unordered_map>
+#include <algorithm>
+#include <limits>
 #include <iomanip>
 #include <stdexcept>
 #include "Converter.h"
