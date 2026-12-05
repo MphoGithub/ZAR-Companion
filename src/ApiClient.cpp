@@ -9,6 +9,7 @@ date: 11/26/2026
 using namespace std;
 
 const string BASE_URL = "https://api.frankfurter.dev/v2";
+const string BASE_CURRENCY = "ZAR";
 // Turns {"USD", "EUR"} into "USD,EUR"
 string joinCodes(const vector<string> &codes)
 {
@@ -39,34 +40,40 @@ void requireDate(const string &date)
     }
 }
 
-json ApiClient::getLatestRates(const string &url)
-{
-    return performRequest(url);
-}
-
-json ApiClient::getHistoricalRates(const string &url, const string &base, const string &quote, const string &date)
+json ApiClient::getLatestRates(const vector<string> &quotes)
 {
 
-    if (!Utils::isDateFormatValid(date))
+    for (const auto &quote : quotes)
     {
-        throw invalid_argument("Date must be in YYYY-MM-DD format");
+        requireCode(quote);
     }
-    return performRequest(url + "?base=" + base + "&quotes=" + quote + "&date=" + date);
+
+    return performRequest(BASE_URL + "/rates?base=" + BASE_CURRENCY + "&quotes=" + joinCodes(quotes));
 }
 
-json ApiClient::getRatesBetweenDates(const string &url, const string &base, const string &quote, const string &fromDate, const string &toDate)
+// json ApiClient::getHistoricalRates(const string &url, const string &base, const string &quote, const string &date)
+// {
+
+//     if (!Utils::isDateFormatValid(date))
+//     {
+//         throw invalid_argument("Date must be in YYYY-MM-DD format");
+//     }
+//     return performRequest(url + "?base=" + base + "&quotes=" + quote + "&date=" + date);
+// }
+
+json ApiClient::getRatesBetweenDates(const string &quote, const string &fromDate, const string &toDate)
 {
 
-    if (!Utils::isDateFormatValid(fromDate) || !Utils::isDateFormatValid(toDate))
-    {
-        throw invalid_argument("Date must be in YYYY-MM-DD format");
-    }
-    return performRequest(url + "?base=" + base + "&from=" + fromDate + "&quotes=" + quote + "&to=" + toDate);
+    requireCode(quote);
+    requireDate(fromDate);
+    requireDate(toDate);
+
+    return performRequest(BASE_URL + "/rates?base=" + BASE_CURRENCY +"&quotes=" + quote +"&from=" + fromDate +"&to=" + toDate);
 }
 
-json ApiClient::getCurrencies(const string &url)
+json ApiClient::getCurrencies()
 {
-    return performRequest(url);
+    return performRequest(BASE_URL + "/currencies");
 }
 
 size_t ApiClient::writeCallback(char *data, size_t elementSize, size_t elementCount, void *outputBuffer)

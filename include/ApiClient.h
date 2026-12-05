@@ -12,6 +12,7 @@ Date: 11/26/2026
 #include <string>
 #include <regex>
 #include <stdexcept>
+#include <vector>
 #include "Utils.h"
 #include <curl/curl.h>
 #include <nlohmann/json.hpp>
@@ -20,11 +21,10 @@ using json = nlohmann::json;
 
 class ApiClient {
 public:
-    json getLatestRates(const std::string &url);
-    json getHistoricalRates(const std::string &url, const std::string &base, const std::string &quote, const std::string &date);
-    json getRatesBetweenDates(const std::string &url, const std::string &base, const std::string &quote,
-                              const std::string &fromDate, const std::string &toDate);
-    json getCurrencies(const std::string &url);
+    json getLatestRates(const std::vector<std::string> &quotes);
+    // json getHistoricalRates(const std::string &url, const std::string &base, const std::string &quote, const std::string &date);
+    json getRatesBetweenDates(const std::string &quote,const std::string &fromDate, const std::string &toDate);
+    json getCurrencies();
 
 private:
     static size_t writeCallback(char *data, size_t elementSize, size_t elementCount, void *outputBuffer);

@@ -8,8 +8,12 @@ Date: 11/26/2026
 #ifndef UTILS_H
 #define UTILS_H
 
+#include<iostream>
 #include <string>
 #include <nlohmann/json.hpp>
+#include <regex>
+#include <string>
+#include<algorithm>
 
 
 class Utils

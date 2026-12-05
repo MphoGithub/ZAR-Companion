@@ -1,8 +1,10 @@
-output/main.o: src/main.cpp src/../include/ApiClient.h \
- src/../include/Utils.h include/Utils.h include/Converter.h \
- include/Utils.h
-src/../include/ApiClient.h:
-src/../include/Utils.h:
+output/main.o: src/main.cpp include/App.h include/Converter.h \
+ include/Utils.h include/ApiClient.h include/ApiClient.h \
+ include/Converter.h include/Utils.h
+include/App.h:
+include/Converter.h:
 include/Utils.h:
+include/ApiClient.h:
+include/ApiClient.h:
 include/Converter.h:
 include/Utils.h:

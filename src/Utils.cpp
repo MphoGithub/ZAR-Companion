@@ -6,10 +6,9 @@ date: 11/26/2026
 ------------------------------------------ */
 
 #include "Utils.h"
-#include <regex>
-#include <string>
+#include<nlohmann/json.hpp>
 using namespace std;
-
+using json = nlohmann::json;
 bool Utils::isRateValid(const json &data)
 {
     if ((data.contains("rate")) && (data["rate"].is_number()) && (data["rate"] > 0))
