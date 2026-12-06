@@ -47,6 +47,19 @@ DEPS = $(OBJECTS:.o=.d)
 
 # Final executable
 OUTPUTMAIN = $(OUTPUT)/$(MAIN)
+# Test program
+TEST_OBJ    = $(OUTPUT)/test.o
+LIB_OBJECTS = $(filter-out $(OUTPUT)/main.o,$(OBJECTS))
+
+ifeq ($(OS),Windows_NT)
+    TEST_EXE = zar_tests.exe
+    TEST_RUN = $(OUTPUT)\$(TEST_EXE)
+else
+    TEST_EXE = zar_tests
+    TEST_RUN = ./$(OUTPUT)/$(TEST_EXE)
+endif
+
+TEST_OUTPUT = $(OUTPUT)/$(TEST_EXE)
 
 
 # =========================
@@ -73,7 +86,15 @@ $(OUTPUT)/%.o: $(SRC)/%.cpp | $(OUTPUT)
 # Automatically include header dependencies
 -include $(DEPS)
 
+# Compile the test file
+$(TEST_OBJ): tests/test_main.cpp | $(OUTPUT)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
+# Link the tests with everything except src/main.cpp
+$(TEST_OUTPUT): $(TEST_OBJ) $(LIB_OBJECTS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -o $@ $^ $(LIBS)
+
+-include $(TEST_OBJ:.o=.d)
 # =========================
 # Utility rules
 # =========================
