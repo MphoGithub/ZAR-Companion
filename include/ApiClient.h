@@ -22,7 +22,6 @@ using json = nlohmann::json;
 class ApiClient {
 public:
     json getLatestRates(const std::vector<std::string> &quotes);
-    // json getHistoricalRates(const std::string &url, const std::string &base, const std::string &quote, const std::string &date);
     json getRatesBetweenDates(const std::string &quote,const std::string &fromDate, const std::string &toDate);
     json getCurrencies();
 

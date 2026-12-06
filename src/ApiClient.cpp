@@ -51,15 +51,7 @@ json ApiClient::getLatestRates(const vector<string> &quotes)
     return performRequest(BASE_URL + "/rates?base=" + BASE_CURRENCY + "&quotes=" + joinCodes(quotes));
 }
 
-// json ApiClient::getHistoricalRates(const string &url, const string &base, const string &quote, const string &date)
-// {
 
-//     if (!Utils::isDateFormatValid(date))
-//     {
-//         throw invalid_argument("Date must be in YYYY-MM-DD format");
-//     }
-//     return performRequest(url + "?base=" + base + "&quotes=" + quote + "&date=" + date);
-// }
 
 json ApiClient::getRatesBetweenDates(const string &quote, const string &fromDate, const string &toDate)
 {
