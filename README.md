@@ -13,5 +13,6 @@ Live exchange rates come from the Frankfurter API, so an internet connection is 
 
 When you start the app, you see this menu
 
-![Uploading Start.PNG…]()
+<img width="471" height="219" alt="Start" src="https://github.com/user-attachments/assets/ac2d21e6-bae0-4dd6-ab60-6de01a2e5633" />
+
 
