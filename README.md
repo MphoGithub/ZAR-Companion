@@ -1,4 +1,4 @@
-#ZAR Companion
+# ZAR Companion
 
 ZAR Companion is a simple console app, written in C++, that helps you see how South African Rand (ZAR) compares to other currencies. You can:
 
