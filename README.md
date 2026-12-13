@@ -34,3 +34,27 @@ When you start the app, you see this menu
  Conversion result:  
  R1000.00 = <amount in USD> USD
 
+## Project Structure 
+
+zar-companion/
+├── include/     Header files (.h)
+├── src/         Source files (.cpp)
+├── tests/       Test program (test_main.cpp)
+├── output/      Build files and executables (created when you build)
+├── lib/         Extra libraries (the Makefile does not use this folder at the moment)
+├── .vscode/     VS Code settings
+└── Makefile     Build instructions
+
+## Main components
+- ApiClient: Sends requests to the Frankfurter API and reads the replies.
+- App: Shows the menu and handles what the user types.
+- Converter: Does the maths for conversions, rates and percentage changes.
+- Utils: Checks currency codes, dates and rates, and tidies up text.
+- main.cpp: Starts up the networking library and runs the app.
+
+# Requirements
+- g++ with C++17 support (MinGW on Windows).
+  make, to build the project.
+- libcurl development files, plus pkg-config. The Makefile uses pkg-config to find libcurl.
+- nlohmann/json headers. The Makefile only looks in the include folder, so the headers must be installed where the compiler can find them (for example, /usr/include/   nlohmann on Linux).
+- An internet connection to get live rates.
