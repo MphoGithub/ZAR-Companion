@@ -8,3 +8,10 @@ ZAR Companion is a simple console app, written in C++, that helps you see how So
 - View the list of currencies you can use.
 
 Live exchange rates come from the Frankfurter API, so an internet connection is needed.
+
+## Features 
+
+When you start the app, you see this menu
+
+![Uploading Start.PNG…]()
+
