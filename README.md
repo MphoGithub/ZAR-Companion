@@ -15,14 +15,14 @@ When you start the app, you see this menu
 
 <img width="471" height="219" alt="Start" src="https://github.com/user-attachments/assets/ac2d21e6-bae0-4dd6-ab60-6de01a2e5633" />
 
-| Option | What it does                                                             |
-|--------|--------------------------------------------------------------------------|
-|1.      | Converts an amount in Rands to one currency, using the latest rate.      |
-|2.      | Converts an amount in Rands to several currencies in one go.             |
-|3.      | Shows the rate on a start date and an end date, and the percentage       | 
-|        | change between them.                                                     |
-|4.      | Lists the currency codes and names the API supports.                     |
-|5.      | Exit the app                                                             |
+| Option | What it does                                                                                          |
+|--------|-------------------------------------------------------------------------------------------------------|
+|1. Convert Currency                  | Converts an amount in Rands to one currency, using the latest rate.      |
+|2. Convert to multiple currencies    | Converts an amount in Rands to several currencies in one go.             |
+|3. Compare historical rates          | Shows the rate on a start date and an end date, and the percentage       | 
+|                                     | change between them.                                                     |
+|4. View available currencies         | Lists the currency codes and names the API supports.                     |
+|5. Exit                              | Exit the app                                                             |
 
 ### Example
 Select an option from 0-4: 1
