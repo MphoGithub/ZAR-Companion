@@ -20,7 +20,7 @@ When you start the app, you see this menu
 |1.      | Converts an amount in Rands to one currency, using the latest rate.      |
 |2.      | Converts an amount in Rands to several currencies in one go.             |
 |3.      | Shows the rate on a start date and an end date, and the percentage       | 
-|          change between them.                                                     |
+|        | change between them.                                                     |
 |4.      | Lists the currency codes and names the API supports.                     |
 |5.      | Exit the app                                                             |
 
