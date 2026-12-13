@@ -25,10 +25,10 @@ When you start the app, you see this menu
 |5. Exit                              | Exit the app                                                             |
 
 ### Example
-Select an option from 0-4: 1
-Enter an amount in Rands (ZAR): 1000
-Enter the currency code (e.g. USD, GBP, CAD): USD
+ Select an option from 0-4: 1
+ Enter an amount in Rands (ZAR): 1000
+ Enter the currency code (e.g. USD, GBP, CAD): USD
 
-Conversion result:
-R1000.00 = <amount in USD> USD
+ Conversion result:
+ R1000.00 = <amount in USD> USD
 
